@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Function Volume Generator</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- math.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.1/math.min.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>∫ Function Volume Generator</h1>
+        <p>수식이 시간에 따라 볼륨을 생성합니다.</p>
+      </header>
+
+      <section class="input-section">
+        <label> Function y = </label>
+
+        <input
+          id="expression"
+          value="sin(x)*50+50"
+          placeholder="예: sin(x)*50+50"
+        />
+
+        <button id="applyBtn">Apply</button>
+      </section>
+
+      <section class="graph-section">
+        <canvas id="graphCanvas"></canvas>
+      </section>
+
+      <section class="stats">
+        <div class="card">
+          <h3>Time</h3>
+
+          <span id="time"> 0 </span>
+        </div>
+
+        <div class="card">
+          <h3>Volume</h3>
+
+          <span id="volume"> 0% </span>
+        </div>
+
+        <div class="card">
+          <h3>Function</h3>
+
+          <span id="currentFunction"> sin(x)*50+50 </span>
+        </div>
+      </section>
+
+      <section class="volume">
+        <h2>Output</h2>
+
+        <div class="volume-bar">
+          <div id="volumeFill"></div>
+        </div>
+      </section>
+
+      <section class="audio">
+        <h2>Audio</h2>
+
+        <input type="file" id="audioFile" accept="audio/*" />
+
+        <audio id="audio" controls loop></audio>
+      </section>
+
+      <section class="examples">
+        <h2>Presets</h2>
+
+        <button class="preset" data-value="sin(x)*50+50">🌊 Wave</button>
+
+        <button class="preset" data-value="(x%2)*100">⚡ Pulse</button>
+
+        <button class="preset" data-value="50+50*sin(x*5)">
+          🎵 High Frequency
+        </button>
+
+        <button class="preset" data-value="100/(1+e^(-x))">📈 Growth</button>
+      </section>
+
+      <footer>Function → Graph → Volume</footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
